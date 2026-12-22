@@ -4,32 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>行為服從訓練費用試算｜woof lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f2;
-      --surface: #ffffff;
-      --primary: #c07a45;
-      --primary-dark: #9c5e31;
-      --primary-soft: #f5e6d3;
-      --border: #eaded1;
-      --text: #3b2f26;
-      --muted: #6f5f52;
-      --danger-bg: #fff1f2;
-      --danger-border: #fecdd3;
-      --danger-text: #9f1239;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+      --bg-1: #fff5fa;
+      --bg-2: #f4efff;
+      --bg-3: #eef7ff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --pink: #f48fb1;
+      --pink-deep: #d8648e;
+      --lavender: #b39ddb;
+      --lavender-deep: #7e57c2;
+      --text: #4a3b52;
+      --muted: #7c6b86;
+      --danger-bg: #fff1f5;
+      --danger-border: #ffc2d4;
+      --danger-text: #b8325f;
+      --radius: 24px;
+      --shadow: 0 12px 32px rgba(179, 130, 178, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
+      font-family: "Zen Maru Gothic", "Quicksand", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 198, 224, 0.45), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(212, 193, 255, 0.45), transparent 40%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
@@ -41,29 +45,25 @@
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 18px 20px;
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--primary-dark);
+      color: var(--lavender-deep);
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
+      border: 1.5px solid #ffffff;
+      padding: 8px 18px;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(92, 61, 36, 0.05);
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(179, 130, 178, 0.14);
+      transition: transform 0.15s ease;
     }
-
-    .back-link:hover {
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
+    .back-link:hover { transform: translateY(-1px); }
 
     main {
       max-width: 720px;
@@ -73,43 +73,34 @@
       flex: 1;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
+    header { text-align: center; margin-bottom: 24px; }
     header h1 {
       font-size: clamp(1.75rem, 4.5vw, 2.25rem);
-      color: var(--primary-dark);
-      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
     }
-
-    header p {
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
+    header p { color: var(--muted); font-size: 0.98rem; }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid #ffffff;
       border-radius: var(--radius);
       padding: 26px 24px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
     }
 
-    .field {
-      margin-bottom: 18px;
-    }
-
+    .field { margin-bottom: 18px; }
     .field label {
       display: block;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--pink-deep);
       margin-bottom: 6px;
       font-size: 0.95rem;
     }
-
     .field select,
     .field input {
       width: 100%;
@@ -117,29 +108,19 @@
       font-size: 1rem;
       font-family: inherit;
       color: var(--text);
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
+      background: #fff9fc;
+      border: 1.5px solid #f0d7e6;
+      border-radius: 14px;
       outline: none;
-      transition: border-color 0.15s ease;
     }
-
-    .field select:focus,
-    .field input:focus {
-      border-color: var(--primary);
-    }
-
-    .hint {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .field select:focus, .field input:focus { border-color: var(--lavender); }
+    .hint { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
 
     .calc-btn {
       width: 100%;
       appearance: none;
-      border: none;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #f48fb1 0%, #b39ddb 100%);
       color: #ffffff;
       font-family: inherit;
       font-size: 1.08rem;
@@ -147,65 +128,54 @@
       padding: 14px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(156, 94, 49, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 8px 20px rgba(179, 130, 200, 0.28);
+      transition: transform 0.15s ease;
     }
-
-    .calc-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.32);
-    }
+    .calc-btn:hover { transform: translateY(-2px); }
 
     .result-box {
       display: none;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid #ffffff;
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: var(--shadow);
     }
-
-    .result-box.show {
-      display: block;
-    }
-
+    .result-box.show { display: block; }
     .result-box.error {
       background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger-text);
-      font-weight: 600;
+      font-weight: 700;
       text-align: center;
     }
-
-    .total-label {
-      font-size: 0.92rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
+    .total-label { font-size: 0.92rem; color: var(--muted); font-weight: 700; }
     .total-price {
       font-size: 2rem;
-      font-weight: 800;
-      color: var(--primary-dark);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       margin: 4px 0 14px;
     }
-
     .breakdown {
-      background: var(--bg);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 12px 12px 0;
+      background: #faf6ff;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 14px 14px 0;
       padding: 14px 16px;
       font-size: 0.95rem;
       color: var(--text);
     }
 
     footer {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--lavender-deep);
       text-align: center;
       padding: 18px 20px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      background: #efe3d5;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-top: 1px solid #f0dff5;
     }
   </style>
 </head>
@@ -216,7 +186,7 @@
 
   <main>
     <header>
-      <h1>行為服從訓練費用試算</h1>
+      <h1>💗 行為服從訓練費用試算</h1>
       <p>選擇課程類型、堂數與是否到府，快速算出預估總價</p>
     </header>
 
@@ -234,7 +204,7 @@
       <div class="field">
         <label for="sessions">預計上課堂數</label>
         <input id="sessions" type="number" min="1" max="20" step="1" placeholder="請輸入 1～20 的整數" />
-        <div class="hint">滿 4 堂享 9 折優惠；滿 8 堂享 85 折優惠</div>
+        <div class="hint">滿 4 堂享 9 折優惠；滿 8 堂享 85 折優惠 ✨</div>
       </div>
 
       <div class="field">
@@ -245,21 +215,42 @@
         </select>
       </div>
 
-      <button type="button" class="calc-btn" id="calcBtn">計算</button>
+      <div class="field">
+        <label for="grooming">加購寵物美容（可選）</label>
+        <select id="grooming">
+          <option value="none">不用加購（0 元）</option>
+          <option value="small_bath">小型犬洗澡（500 元）</option>
+          <option value="small_groom">小型犬洗剪（1,000 元）</option>
+          <option value="large_bath">大型犬洗澡（1,000 元）</option>
+          <option value="large_groom">大型犬洗剪（1,500 元）</option>
+          <option value="nail">剪指甲（150 元）</option>
+          <option value="pluck">拔毛（1,000 元）</option>
+        </select>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">✨ 計算</button>
     </section>
 
     <section class="result-box" id="result" aria-live="polite"></section>
   </main>
 
-  <footer>
-    woof lab｜寵物行為訓練工作室・製作：gina
-  </footer>
+  <footer>✨ 製作：gina｜woof lab 寵物行為訓練工作室 ✨</footer>
 
   <script>
     const courseTable = {
       basic: { name: "基礎服從訓練", price: 1200 },
       walk: { name: "進階外出隨行", price: 1500 },
       behavior: { name: "行為問題矯正", price: 1800 }
+    };
+
+    const groomingTable = {
+      none: { name: "無加購美容", price: 0 },
+      small_bath: { name: "小型犬洗澡", price: 500 },
+      small_groom: { name: "小型犬洗剪", price: 1000 },
+      large_bath: { name: "大型犬洗澡", price: 1000 },
+      large_groom: { name: "大型犬洗剪", price: 1500 },
+      nail: { name: "剪指甲", price: 150 },
+      pluck: { name: "拔毛", price: 1000 }
     };
 
     const calcBtn = document.getElementById("calcBtn");
@@ -274,17 +265,16 @@
       const courseKey = document.getElementById("course").value;
       const sessionsRaw = document.getElementById("sessions").value.trim();
       const homeVisit = document.getElementById("homeVisit").value === "yes";
+      const groomingKey = document.getElementById("grooming").value;
 
       if (!courseKey) {
         showError("請先選擇「訓練課程類型」喔！");
         return;
       }
-
       if (sessionsRaw === "") {
         showError("請填寫預計上課堂數（1～20 堂）。");
         return;
       }
-
       const sessions = Number(sessionsRaw);
       if (!Number.isInteger(sessions) || sessions < 1 || sessions > 20) {
         showError("上課堂數請輸入 1 到 20 之間的整數。");
@@ -305,7 +295,8 @@
 
       const discountedCourse = Math.round(rawTotal * discountRate);
       const visitFee = homeVisit ? 500 : 0;
-      const total = discountedCourse + visitFee;
+      const grooming = groomingTable[groomingKey];
+      const total = discountedCourse + visitFee + grooming.price;
 
       result.className = "result-box show";
       result.innerHTML = `
@@ -316,7 +307,8 @@
           ${course.name}：${course.price.toLocaleString()} 元 × ${sessions} 堂 = ${rawTotal.toLocaleString()} 元<br />
           課程折扣（${discountLabel}）：${discountedCourse.toLocaleString()} 元<br />
           到府一對一費用：${visitFee.toLocaleString()} 元<br />
-          合計：${discountedCourse.toLocaleString()} + ${visitFee.toLocaleString()} = <strong>${total.toLocaleString()} 元</strong>
+          寵物美容（${grooming.name}）：${grooming.price.toLocaleString()} 元<br />
+          合計：${discountedCourse.toLocaleString()} + ${visitFee.toLocaleString()} + ${grooming.price.toLocaleString()} = <strong>${total.toLocaleString()} 元</strong>
         </div>
       `;
     });

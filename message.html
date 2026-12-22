@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>預約諮詢文字產生器｜woof lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #fff5fa;
+      --bg-2: #f4efff;
+      --bg-3: #eef7ff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --pink: #f48fb1;
+      --pink-deep: #d8648e;
+      --lavender: #b39ddb;
+      --lavender-deep: #7e57c2;
+      --text: #4a3b52;
+      --muted: #7c6b86;
+      --radius: 24px;
+      --shadow: 0 12px 32px rgba(179, 130, 178, 0.16);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Zen Maru Gothic", "Quicksand", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 198, 224, 0.45), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(212, 193, 255, 0.45), transparent 40%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--lavender-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1.5px solid #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(179, 130, 178, 0.14);
+      transition: transform 0.15s ease;
+    }
+
+    .back-link:hover { transform: translateY(-1px); }
+
+    main {
+      max-width: 760px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      flex: 1;
+    }
+
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    header p { color: var(--muted); font-size: 0.98rem; }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .field { margin-bottom: 16px; }
+    .field label {
+      display: block;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #fff9fc;
+      border: 1.5px solid #f0d7e6;
+      border-radius: 14px;
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--lavender);
+    }
+
+    .btn-primary,
+    .btn-copy {
+      width: 100%;
+      appearance: none;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #f48fb1 0%, #b39ddb 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 13px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(179, 130, 200, 0.28);
+      transition: transform 0.15s ease;
+    }
+    .btn-primary:hover, .btn-copy:hover { transform: translateY(-2px); }
+
+    .output-box {
+      display: none;
+      background: var(--surface);
+      border: 2px solid #ffffff;
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .output-box.show { display: block; }
+    .output-label { font-weight: 700; color: var(--lavender-deep); margin-bottom: 10px; }
+    .output-text {
+      width: 100%;
+      min-height: 150px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1.5px solid #e7d8f7;
+      background: #faf6ff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      margin-bottom: 14px;
+      resize: vertical;
+    }
+    .copy-tip {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--pink-deep);
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 1.4em;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--lavender-deep);
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-top: 1px solid #f0dff5;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← 回首頁</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>💌 預約諮詢文字產生器</h1>
+      <p>填好毛孩資料，一鍵產生可以直接貼到 LINE 的預約訊息</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="petName">毛孩名字</label>
+        <input id="petName" type="text" placeholder="例如：布丁、球球" />
+      </div>
+      <div class="field">
+        <label for="breed">品種 / 體型</label>
+        <input id="breed" type="text" placeholder="例如：貴賓、小型犬" />
+      </div>
+      <div class="field">
+        <label for="age">毛孩年齡</label>
+        <input id="age" type="text" placeholder="例如：8 個月、3 歲" />
+      </div>
+      <div class="field">
+        <label for="goal">想改善的行為或需求</label>
+        <select id="goal">
+          <option value="基礎服從訓練（坐下／等待／喚回）">基礎服從訓練（坐下／等待／喚回）</option>
+          <option value="出門暴衝・鬆繩散步練習">出門暴衝・鬆繩散步練習</option>
+          <option value="容易亂叫・護食・緊張吠叫">容易亂叫・護食・緊張吠叫</option>
+          <option value="怕生膽小・分離焦慮">怕生膽小・分離焦慮</option>
+          <option value="幼犬社會化與日常禮儀">幼犬社會化與日常禮儀</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="timePref">希望預約的時段</label>
+        <input id="timePref" type="text" placeholder="例如：週六下午 2 點後" />
+      </div>
+      <button type="button" class="btn-primary" id="genBtn">✨ 產生預約文字</button>
+    </section>
+
+    <section class="output-box" id="outputBox" aria-live="polite">
+      <div class="output-label">產生好的訊息（可直接修改或複製）</div>
+      <textarea class="output-text" id="outputText" readonly></textarea>
+      <button type="button" class="btn-copy" id="copyBtn">📋 一鍵複製文字</button>
+      <div class="copy-tip" id="copyTip"></div>
+    </section>
+  </main>
+
+  <footer>✨ 製作：gina｜woof lab 寵物行為訓練工作室 ✨</footer>
+
+  <script>
+    const genBtn = document.getElementById("genBtn");
+    const outputBox = document.getElementById("outputBox");
+    const outputText = document.getElementById("outputText");
+    const copyBtn = document.getElementById("copyBtn");
+    const copyTip = document.getElementById("copyTip");
+
+    genBtn.addEventListener("click", () => {
+      const name = document.getElementById("petName").value.trim() || "我的毛孩";
+      const breed = document.getElementById("breed").value.trim() || "（待補充）";
+      const age = document.getElementById("age").value.trim() || "（待補充）";
+      const goal = document.getElementById("goal").value;
+      const timePref = document.getElementById("timePref").value.trim() || "（彈性可討論）";
+
+      outputText.value =
+`哈囉 woof lab 你好～✨
+我想預約寵物行為訓練諮詢，以下是毛孩的資料：
+• 毛孩名字：${name}
+• 品種 / 體型：${breed}
+• 年齡：${age}
+• 想改善的狀況：${goal}
+• 希望預約時段：${timePref}
+
+再麻煩你們協助確認方便的時間，謝謝你 🐾`;
+
+      outputBox.classList.add("show");
+      copyTip.textContent = "";
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      outputText.select();
+      try {
+        await navigator.clipboard.writeText(outputText.value);
+        copyTip.textContent = "已複製成功！可以直接貼到 LINE 囉 ✨";
+      } catch {
+        document.execCommand("copy");
+        copyTip.textContent = "已選取並複製文字囉 ✨";
+      }
+    });
+  </script>
+</body>
+</html>

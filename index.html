@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>woof lab｜寵物行為訓練</title>
+  <title>woof lab｜夢幻寵物行為訓練工作室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f2;
-      --surface: #ffffff;
-      --primary: #c07a45;
-      --primary-dark: #9c5e31;
-      --accent: #e9f5f5;
-      --text: #3b2f26;
-      --muted: #6f5f52;
-      --border: #eaded1;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+      --bg-1: #fff5fa;
+      --bg-2: #f4efff;
+      --bg-3: #eef7ff;
+      --surface: rgba(255, 255, 255, 0.88);
+      --pink: #f48fb1;
+      --pink-deep: #d8648e;
+      --lavender: #b39ddb;
+      --lavender-deep: #7e57c2;
+      --text: #4a3b52;
+      --muted: #7c6b86;
+      --border: #f3d9e6;
+      --radius: 24px;
+      --shadow: 0 12px 32px rgba(179, 130, 178, 0.16);
     }
 
     * {
@@ -25,85 +31,121 @@
     }
 
     body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
+      font-family: "Zen Maru Gothic", "Quicksand", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 198, 224, 0.45), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(212, 193, 255, 0.45), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(202, 232, 255, 0.45), transparent 42%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
       color: var(--text);
-      line-height: 1.7;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
+      line-height: 1.75;
+      min-height: 100vh;
     }
 
     /* 最上方粉紅色商圈帶 */
     .district-bar {
-      background-color: #f7b7c8;
-      color: #6b2438;
+      background: linear-gradient(90deg, #ffbdd4 0%, #e5c6ff 50%, #ffbdd4 100%);
+      color: #6b2b4a;
       text-align: center;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      padding: 6px 12px;
-      border-bottom: 1px solid #eea3b8;
+      letter-spacing: 0.16em;
+      padding: 7px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 2px 10px rgba(216, 100, 142, 0.12);
     }
 
-    /* Hero / 店家資訊 */
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero / 店家介紹 */
     header {
-      background: linear-gradient(135deg, #fff5e8 0%, #f5e6d3 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 48px 0 40px;
+      padding: 52px 0 42px;
       text-align: center;
+      position: relative;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(192, 122, 69, 0.14);
-      color: var(--primary-dark);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 4px 14px;
+      background: linear-gradient(135deg, #ffe3ef 0%, #ece2ff 100%);
+      color: var(--lavender-deep);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 6px 18px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(179, 130, 178, 0.15);
+      margin-bottom: 14px;
+      letter-spacing: 0.05em;
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 2.8rem);
-      color: var(--primary-dark);
+      font-family: "Quicksand", "Zen Maru Gothic", sans-serif;
+      font-size: clamp(2.4rem, 6vw, 3.3rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--pink-deep) 0%, var(--lavender-deep) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       letter-spacing: 0.06em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
     }
 
     .intro {
-      max-width: 620px;
-      margin: 0 auto 24px;
+      max-width: 640px;
+      margin: 0 auto 28px;
       color: var(--text);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
+      background: var(--surface);
+      padding: 18px 24px;
+      border-radius: var(--radius);
+      border: 1.5px solid #ffffff;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      max-width: 820px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      max-width: 880px;
       margin: 0 auto;
       text-align: left;
     }
 
     .info-card {
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      box-shadow: 0 4px 12px rgba(92, 61, 36, 0.05);
+      border: 1.5px solid #ffffff;
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow: 0 8px 20px rgba(179, 130, 178, 0.12);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(179, 130, 178, 0.2);
     }
 
     .info-card .label {
-      font-size: 0.82rem;
-      color: var(--primary);
+      font-size: 0.85rem;
+      color: var(--pink-deep);
       font-weight: 700;
       margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .info-card .value {
@@ -112,41 +154,58 @@
     }
 
     .info-card a {
-      color: var(--primary-dark);
+      color: var(--lavender-deep);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .info-card a:hover {
       text-decoration: underline;
     }
 
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 28px;
+    }
+
     .cta-btn {
-      display: inline-block;
-      margin-top: 22px;
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #f48fb1 0%, #b39ddb 100%);
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
-      padding: 12px 26px;
+      font-size: 0.98rem;
+      padding: 12px 24px;
       border-radius: 999px;
-      box-shadow: 0 6px 16px rgba(156, 94, 49, 0.25);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 20px rgba(179, 130, 200, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .cta-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.32);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(179, 130, 200, 0.36);
+    }
+
+    .cta-btn.alt {
+      background: linear-gradient(135deg, #fff0f6 0%, #f1eaff 100%);
+      color: var(--lavender-deep);
+      border-color: #e4d4f8;
+      box-shadow: 0 6px 16px rgba(179, 130, 200, 0.18);
     }
 
     /* Main sections */
     main {
-      padding: 40px 0 56px;
+      padding: 12px 0 56px;
     }
 
     section {
-      margin-bottom: 44px;
+      margin-bottom: 48px;
     }
 
     section:last-child {
@@ -154,21 +213,19 @@
     }
 
     .section-title {
-      font-size: 1.55rem;
-      color: var(--primary-dark);
+      font-size: 1.65rem;
+      color: var(--lavender-deep);
       text-align: center;
-      margin-bottom: 20px;
-      position: relative;
+      margin-bottom: 24px;
+      letter-spacing: 0.04em;
     }
 
     .section-title::after {
-      content: "";
+      content: "✦";
       display: block;
-      width: 48px;
-      height: 3px;
-      background: var(--primary);
-      border-radius: 2px;
-      margin: 8px auto 0;
+      font-size: 1rem;
+      color: var(--pink);
+      margin-top: 4px;
     }
 
     /* 中間：價目表與作品照 */
@@ -181,12 +238,18 @@
 
     .media-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid #ffffff;
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(179, 130, 178, 0.22);
     }
 
     .media-card img {
@@ -197,27 +260,27 @@
     }
 
     .media-card .caption {
-      padding: 16px 20px;
+      padding: 18px 22px;
       text-align: center;
     }
 
     .media-card .caption h3 {
-      font-size: 1.15rem;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
+      font-size: 1.18rem;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
     }
 
     .media-card .caption p {
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       color: var(--muted);
     }
 
     /* 下面：衛教卡 */
     .care-card {
-      background: var(--accent);
-      border: 1px solid #cce7e7;
+      background: linear-gradient(135deg, rgba(255, 240, 248, 0.9) 0%, rgba(238, 246, 255, 0.9) 100%);
+      border: 2px solid #ffffff;
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow);
       text-align: center;
     }
@@ -226,25 +289,32 @@
       width: 100%;
       max-width: 820px;
       height: auto;
-      border-radius: 12px;
+      border-radius: 18px;
       display: block;
       margin: 0 auto;
     }
 
     /* Footer */
     footer {
-      background: #efe3d5;
-      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--lavender-deep);
       text-align: center;
-      padding: 20px;
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
+      padding: 22px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-top: 1px solid #f0dff5;
+      backdrop-filter: blur(6px);
     }
 
     /* 手機排版 */
     @media (max-width: 720px) {
       header {
         padding: 36px 0 30px;
+      }
+
+      .intro {
+        padding: 16px 18px;
+        font-size: 0.96rem;
       }
 
       .two-col {
@@ -257,61 +327,70 @@
       }
 
       main {
-        padding: 32px 0 44px;
+        padding: 8px 0 44px;
       }
 
       .care-card {
         padding: 14px;
       }
+
+      .cta-btn {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="district-bar">狗狗商圈</div>
+  <div class="district-bar">✿ 狗狗商圈 ✿</div>
+
   <header>
     <div class="container">
-      <div class="badge">寵物行為訓練工作室</div>
+      <div class="badge">✨ 溫柔正向・寵物行為訓練 ✨</div>
       <h1>woof lab</h1>
+      <p class="subtitle">陪你讀懂毛孩的小心思，一起長出默契與信任 🐾</p>
       <p class="intro">
-        用溫柔、科學的正向訓練，陪你讀懂毛孩的小情緒與身體語言。<br />
-        從幼犬社會化、日常禮儀到分離焦慮與吠叫問題，我們陪你和狗狗一起建立安心又有默契的相處節奏。
+        歡迎來到像雲朵一樣溫柔的 <strong>woof lab</strong>！<br />
+        我們不使用責罵，而是用科學又可愛的正向引導，陪你和狗狗一起學習日常禮儀、建立安全感。<br />
+        無論是愛撒嬌的小奶狗、容易緊張的害羞寶寶，或是想改善散步暴衝的毛孩，都能在這裡慢慢練習、快樂長大。
       </p>
 
       <div class="info-grid">
         <div class="info-card">
-          <div class="label">服務對象與特色</div>
-          <div class="value">幼犬、成犬、高齡犬<br />正向引導訓練、一對一行為評估</div>
+          <div class="label">🐾 課程對象與特色</div>
+          <div class="value">幼犬、成犬、高齡犬<br />正向引導・一對一專屬陪伴</div>
         </div>
         <div class="info-card">
-          <div class="label">營業時間</div>
-          <div class="value">週二到週日 10:00–19:00<br />週一公休</div>
+          <div class="label">🕒 營業時間</div>
+          <div class="value">週二到週日 10:00–19:00<br />週一公休（陪毛孩充電日）</div>
         </div>
         <div class="info-card">
-          <div class="label">預約電話</div>
+          <div class="label">📞 預約電話</div>
           <div class="value">
             <a href="tel:0900000000">0900-000-000</a><br />
-            <span style="font-size: 0.82rem; color: #6f5f52;">（示範用，不是真的）</span>
+            <span style="font-size: 0.82rem; color: #8c7899;">（示範用，不是真的）</span>
           </div>
         </div>
         <div class="info-card">
-          <div class="label">LINE 預約</div>
+          <div class="label">💌 LINE 預約</div>
           <div class="value">
             @maoxiaohai<br />
-            <span style="font-size: 0.82rem; color: #6f5f52;">（示範用，不是真的）</span>
+            <span style="font-size: 0.82rem; color: #8c7899;">（示範用，不是真的）</span>
           </div>
         </div>
       </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px;">
-        <a class="cta-btn" style="margin-top: 0;" href="training.html">狗狗行為評估指南 →</a>
-        <a class="cta-btn" style="margin-top: 0;" href="calc.html">行為服從訓練費用試算 →</a>
-        <a class="cta-btn" style="margin-top: 0;" href="grooming-calc.html">美容費用試算 →</a>
+
+      <div class="btn-group">
+        <a class="cta-btn" href="calc.html">💗 算｜訓練費用試算 →</a>
+        <a class="cta-btn alt" href="training.html">🐶 查｜行為評估指南 →</a>
+        <a class="cta-btn alt" href="message.html">💌 說明｜預約文字產生器 →</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section id="services">
-      <h2 class="section-title">價目表與美容作品</h2>
+      <h2 class="section-title">價目表與毛孩日常</h2>
       <div class="two-col">
         <div class="media-card">
           <img src="my-price.png" alt="woof lab 價目表：小型犬洗澡500元、小型犬洗剪1000元、大型犬洗澡1000元、大型犬洗剪1500元、剪指甲150元、拆結費視嚴重程度、拔毛1000元" />
@@ -321,10 +400,10 @@
           </div>
         </div>
         <div class="media-card">
-          <img src="my-photo.png" alt="woof lab 美容作品照" />
+          <img src="my-photo.png" alt="woof lab 可愛作品照" />
           <div class="caption">
-            <h3>美容作品照</h3>
-            <p>溫柔細心的修剪，讓毛孩蓬鬆又清爽</p>
+            <h3>可愛小明星</h3>
+            <p>每次溫柔的陪伴與照顧，都讓毛孩更放鬆、更自信 ✨</p>
           </div>
         </div>
       </div>
@@ -339,7 +418,7 @@
   </main>
 
   <footer>
-    製作：gina
+    ✨ 製作：gina｜woof lab 寵物行為訓練工作室 ✨
   </footer>
 </body>
 </html>

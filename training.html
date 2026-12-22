@@ -4,29 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>狗狗行為評估指南｜woof lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f2;
-      --surface: #ffffff;
-      --primary: #c07a45;
-      --primary-dark: #9c5e31;
-      --primary-soft: #f5e6d3;
-      --border: #eaded1;
-      --text: #3b2f26;
-      --muted: #6f5f52;
-      --radius: 16px;
-      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+      --bg-1: #fff5fa;
+      --bg-2: #f4efff;
+      --bg-3: #eef7ff;
+      --surface: rgba(255, 255, 255, 0.9);
+      --pink: #f48fb1;
+      --pink-deep: #d8648e;
+      --lavender: #b39ddb;
+      --lavender-deep: #7e57c2;
+      --text: #4a3b52;
+      --muted: #7c6b86;
+      --radius: 24px;
+      --shadow: 0 12px 32px rgba(179, 130, 178, 0.16);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background-color: var(--bg);
+      font-family: "Zen Maru Gothic", "Quicksand", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(255, 198, 224, 0.45), transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(212, 193, 255, 0.45), transparent 40%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
       color: var(--text);
       line-height: 1.7;
       min-height: 100vh;
@@ -38,29 +42,25 @@
       max-width: 880px;
       width: 100%;
       margin: 0 auto;
-      padding: 16px 20px;
+      padding: 18px 20px;
     }
 
     .back-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      color: var(--primary-dark);
+      color: var(--lavender-deep);
       text-decoration: none;
       font-weight: 700;
       font-size: 0.95rem;
       background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
+      border: 1.5px solid #ffffff;
+      padding: 8px 18px;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(92, 61, 36, 0.05);
-      transition: background 0.15s ease, transform 0.15s ease;
+      box-shadow: 0 4px 12px rgba(179, 130, 178, 0.14);
+      transition: transform 0.15s ease;
     }
-
-    .back-link:hover {
-      background: var(--primary-soft);
-      transform: translateY(-1px);
-    }
+    .back-link:hover { transform: translateY(-1px); }
 
     main {
       max-width: 880px;
@@ -70,21 +70,16 @@
       flex: 1;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 28px;
-    }
-
+    header { text-align: center; margin-bottom: 28px; }
     header h1 {
       font-size: clamp(1.75rem, 4.5vw, 2.3rem);
-      color: var(--primary-dark);
-      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--pink-deep), var(--lavender-deep));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
     }
-
-    header p {
-      color: var(--muted);
-      font-size: 1rem;
-    }
+    header p { color: var(--muted); font-size: 1rem; }
 
     .choices {
       display: grid;
@@ -96,34 +91,31 @@
     .choice-btn {
       appearance: none;
       background: var(--surface);
-      border: 2px solid var(--border);
+      border: 2px solid #f0d7e6;
       border-radius: var(--radius);
       padding: 18px 14px;
       font-size: 1.02rem;
       font-weight: 700;
-      color: var(--primary-dark);
+      color: var(--lavender-deep);
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(92, 61, 36, 0.05);
+      box-shadow: 0 6px 16px rgba(179, 130, 178, 0.12);
       transition: all 0.18s ease;
       font-family: inherit;
     }
-
     .choice-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-soft);
+      border-color: var(--pink);
       transform: translateY(-2px);
     }
-
     .choice-btn.active {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-      border-color: var(--primary-dark);
+      background: linear-gradient(135deg, #f48fb1 0%, #b39ddb 100%);
+      border-color: #ffffff;
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.25);
+      box-shadow: 0 10px 22px rgba(179, 130, 200, 0.3);
     }
 
     .result-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid #ffffff;
       border-radius: var(--radius);
       padding: 28px 24px;
       box-shadow: var(--shadow);
@@ -135,58 +127,45 @@
       color: var(--muted);
       font-size: 1.1rem;
       padding: 48px 16px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .result-title {
       font-size: 1.35rem;
-      color: var(--primary-dark);
+      color: var(--pink-deep);
       margin-bottom: 18px;
       padding-bottom: 10px;
-      border-bottom: 2px solid var(--primary-soft);
+      border-bottom: 2px dashed #f3d9e6;
     }
 
-    .detail-grid {
-      display: grid;
-      gap: 16px;
-    }
-
+    .detail-grid { display: grid; gap: 16px; }
     .detail-item {
-      background: var(--bg);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 12px 12px 0;
+      background: #faf6ff;
+      border-left: 4px solid var(--pink);
+      border-radius: 0 14px 14px 0;
       padding: 14px 18px;
     }
-
     .detail-label {
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--lavender-deep);
       margin-bottom: 4px;
     }
-
-    .detail-text {
-      font-size: 1rem;
-      color: var(--text);
-    }
+    .detail-text { font-size: 1rem; color: var(--text); }
 
     footer {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--lavender-deep);
       text-align: center;
       padding: 18px 20px;
-      color: var(--muted);
-      font-size: 0.88rem;
-      border-top: 1px solid var(--border);
-      background: #efe3d5;
+      font-size: 0.92rem;
+      font-weight: 700;
+      border-top: 1px solid #f0dff5;
     }
 
     @media (max-width: 640px) {
-      .choices {
-        grid-template-columns: 1fr;
-      }
-
-      .result-card {
-        padding: 22px 18px;
-      }
+      .choices { grid-template-columns: 1fr; }
+      .result-card { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -197,7 +176,7 @@
 
   <main>
     <header>
-      <h1>狗狗行為評估指南</h1>
+      <h1>🐶 狗狗行為評估指南</h1>
       <p>選擇毛孩最近的常見狀況，看看適合的正向訓練方向</p>
     </header>
 
@@ -208,13 +187,11 @@
     </div>
 
     <section class="result-card" id="result" aria-live="polite">
-      <div class="placeholder">請先選一種常見狀況</div>
+      <div class="placeholder">請先選一種常見狀況 ✨</div>
     </section>
   </main>
 
-  <footer>
-    woof lab｜寵物行為訓練工作室・製作：gina
-  </footer>
+  <footer>✨ 製作：gina｜woof lab 寵物行為訓練工作室 ✨</footer>
 
   <script>
     const guides = {
@@ -245,7 +222,6 @@
       btn.addEventListener("click", () => {
         buttons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-
         const data = guides[btn.dataset.type];
         result.innerHTML = `
           <h2 class="result-title">${data.title}</h2>
