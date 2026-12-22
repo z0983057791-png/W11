@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狗狗行為評估指南｜woof lab</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --primary: #c07a45;
+      --primary-dark: #9c5e31;
+      --primary-soft: #f5e6d3;
+      --border: #eaded1;
+      --text: #3b2f26;
+      --muted: #6f5f52;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(92, 61, 36, 0.05);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 14px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(92, 61, 36, 0.05);
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.25);
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+
+    .placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      padding: 48px 16px;
+      font-weight: 600;
+    }
+
+    .result-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+    }
+
+    .detail-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #efe3d5;
+    }
+
+    @media (max-width: 640px) {
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .result-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← 回首頁</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>狗狗行為評估指南</h1>
+      <p>選擇毛孩最近的常見狀況，看看適合的正向訓練方向</p>
+    </header>
+
+    <div class="choices" role="group" aria-label="選擇狗狗常見狀況">
+      <button type="button" class="choice-btn" data-type="bark">容易亂叫・護食</button>
+      <button type="button" class="choice-btn" data-type="pull">出門暴衝・拉牽繩</button>
+      <button type="button" class="choice-btn" data-type="anxious">怕生緊張・分離焦慮</button>
+    </div>
+
+    <section class="result-card" id="result" aria-live="polite">
+      <div class="placeholder">請先選一種常見狀況</div>
+    </section>
+  </main>
+
+  <footer>
+    woof lab｜寵物行為訓練工作室・製作：gina
+  </footer>
+
+  <script>
+    const guides = {
+      bark: {
+        title: "容易亂叫・護食",
+        focus: "先找出引發吠叫或警戒的壓力來源（如門鈴聲、陌生人或靠近飯碗），運用減敏與反向制約，讓狗狗把「有人靠近」與「有更好的好事發生」連結在一起，而不是用責罵壓制。",
+        duration: "建議 4～6 堂課（每堂約 60 分鐘，每週 1 次）",
+        practice: "狗狗冷靜安靜時立刻給予小零食獎勵；吃飯時先保持安全距離，偶爾遠遠丟入更高價值的零食再離開，慢慢降低牠的防衛心。"
+      },
+      pull: {
+        title: "出門暴衝・拉牽繩",
+        focus: "建立「看飼主、跟著走」的散步默契，練習鬆繩隨行與喚回指令，並搭配合適的胸背帶，讓狗狗明白拉緊牽繩不會更快前進，放鬆跟隨才能開心探索。",
+        duration: "建議 3～5 堂課（每堂約 60 分鐘，含室內基礎與戶外實作）",
+        practice: "先在家裡人少處練習叫名字看眼睛並給獎勵；出門時只要牽繩一繃緊就停下腳步，等狗狗回頭或放鬆再繼續往前走。"
+      },
+      anxious: {
+        title: "怕生緊張・分離焦慮",
+        focus: "幫狗狗建立安全感與獨立放鬆的空間，從短時間離開視線開始漸進練習，並搭配嗅聞遊戲與穩定作息，降低獨處或面對新環境時的緊張情緒。",
+        duration: "建議 6～8 堂課（視焦慮程度調整進度，每堂約 60 分鐘）",
+        practice: "每天安排固定的嗅聞墊或益智玩具時間幫助紓壓；出門與回家時保持語氣平淡自然，避免過度道別加重毛孩的不安。"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".choice-btn");
+    const result = document.getElementById("result");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const data = guides[btn.dataset.type];
+        result.innerHTML = `
+          <h2 class="result-title">${data.title}</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">訓練重點</div>
+              <div class="detail-text">${data.focus}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">建議課程時間</div>
+              <div class="detail-text">${data.duration}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">飼主在家練習</div>
+              <div class="detail-text">${data.practice}</div>
+            </div>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>

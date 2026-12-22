@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美容費用試算｜woof lab</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --primary: #c07a45;
+      --primary-dark: #9c5e31;
+      --primary-soft: #f5e6d3;
+      --border: #eaded1;
+      --text: #3b2f26;
+      --muted: #6f5f52;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --danger-text: #9f1239;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(92, 61, 36, 0.05);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field > label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field select:focus {
+      border-color: var(--primary);
+    }
+
+    .addon-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .addon-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .addon-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .calc-btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(156, 94, 49, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.32);
+    }
+
+    .result-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .total-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .total-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 14px;
+    }
+
+    .breakdown {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #efe3d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← 回首頁</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>美容費用試算</h1>
+      <p>依照價目表選擇體型、服務與加購項目，快速算出預估費用</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="size">狗狗體型</label>
+        <select id="size">
+          <option value="">請選擇體型</option>
+          <option value="small">小型犬</option>
+          <option value="large">大型犬</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="service">美容服務</label>
+        <select id="service">
+          <option value="">請選擇服務項目</option>
+          <option value="bath">洗澡（小型犬 500 元／大型犬 1,000 元）</option>
+          <option value="groom">洗剪（小型犬 1,000 元／大型犬 1,500 元）</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>加購項目（可複選）</label>
+        <div class="addon-list">
+          <label class="addon-item">
+            <input type="checkbox" id="nail" />
+            <span>剪指甲（+150 元）</span>
+          </label>
+          <label class="addon-item">
+            <input type="checkbox" id="pluck" />
+            <span>拔毛（+1,000 元）</span>
+          </label>
+          <label class="addon-item">
+            <input type="checkbox" id="demat" />
+            <span>拆結費（視嚴重程度，現場評估報價）</span>
+          </label>
+        </div>
+        <div class="hint">※ 價目表對應店內最新羽毛燈串價目表</div>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">計算</button>
+    </section>
+
+    <section class="result-box" id="result" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    woof lab｜寵物行為訓練工作室・製作：gina
+  </footer>
+
+  <script>
+    const priceTable = {
+      small: { name: "小型犬", bath: 500, groom: 1000 },
+      large: { name: "大型犬", bath: 1000, groom: 1500 }
+    };
+
+    const serviceNames = {
+      bath: "洗澡",
+      groom: "洗剪"
+    };
+
+    const calcBtn = document.getElementById("calcBtn");
+    const result = document.getElementById("result");
+
+    function showError(msg) {
+      result.className = "result-box show error";
+      result.textContent = msg;
+    }
+
+    calcBtn.addEventListener("click", () => {
+      const size = document.getElementById("size").value;
+      const service = document.getElementById("service").value;
+      const nail = document.getElementById("nail").checked;
+      const pluck = document.getElementById("pluck").checked;
+      const demat = document.getElementById("demat").checked;
+
+      if (!size || !service) {
+        showError("請先選擇「狗狗體型」和「美容服務」喔！");
+        return;
+      }
+
+      const basePrice = priceTable[size][service];
+      let total = basePrice;
+      const lines = [`${priceTable[size].name}${serviceNames[service]}：${basePrice.toLocaleString()} 元`];
+
+      if (nail) {
+        total += 150;
+        lines.push("剪指甲：150 元");
+      }
+      if (pluck) {
+        total += 1000;
+        lines.push("拔毛：1,000 元");
+      }
+      if (demat) {
+        lines.push("拆結費：視嚴重程度現場另行報價");
+      }
+
+      result.className = "result-box show";
+      result.innerHTML = `
+        <div class="total-label">預估總價${demat ? "（不含拆結費）" : ""}</div>
+        <div class="total-price">NT$ ${total.toLocaleString()}</div>
+        <div class="breakdown">
+          <strong>計算方式：</strong><br />
+          ${lines.join("<br />")}<br />
+          合計：<strong>${total.toLocaleString()} 元${demat ? "＋拆結費（現場評估）" : ""}</strong>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>

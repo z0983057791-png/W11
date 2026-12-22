@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>貓咪個性美容指南</title>
+  <style>
+    :root {
+      --bg: #f8f4ff;
+      --surface: #ffffff;
+      --primary: #7c3aed;
+      --primary-dark: #5b21b6;
+      --primary-soft: #ede9fe;
+      --primary-border: #ddd6fe;
+      --text: #2e1f47;
+      --muted: #6b5a84;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(91, 33, 182, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      padding: 16px 20px;
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(91, 33, 182, 0.06);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 880px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .choice-btn {
+      appearance: none;
+      background: var(--surface);
+      border: 2px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(91, 33, 182, 0.06);
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      transform: translateY(-2px);
+    }
+
+    .choice-btn.active {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-color: var(--primary-dark);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(124, 58, 237, 0.28);
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      min-height: 220px;
+    }
+
+    .placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 1.1rem;
+      padding: 48px 16px;
+      font-weight: 600;
+    }
+
+    .result-title {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .detail-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .detail-item {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 18px;
+    }
+
+    .detail-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .detail-text {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--primary-border);
+      background: var(--primary-soft);
+    }
+
+    @media (max-width: 600px) {
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .result-card {
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← 回首頁</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>貓咪個性美容指南</h1>
+      <p>點選貓咪的個性，看看最適合的美容方式與注意事項</p>
+    </header>
+
+    <div class="choices" role="group" aria-label="選擇貓咪個性">
+      <button type="button" class="choice-btn" data-type="shy">怕生膽小</button>
+      <button type="button" class="choice-btn" data-type="aggressive">會抓人咬人</button>
+      <button type="button" class="choice-btn" data-type="active">好動坐不住</button>
+      <button type="button" class="choice-btn" data-type="senior">老貓（10 歲以上）</button>
+    </div>
+
+    <section class="result-card" id="result" aria-live="polite">
+      <div class="placeholder">請先選一種個性</div>
+    </section>
+  </main>
+
+  <footer>
+    貓咪個性美容指南｜溫柔對待每一隻毛孩
+  </footer>
+
+  <script>
+    const guides = {
+      shy: {
+        title: "怕生膽小",
+        method: "採一對一安靜空間進行，減少吹風機噪音與突然動作；可用低溫弱風搭配乾毛巾吸水，必要時先做局部清潔與梳毛，分次完成。",
+        duration: "約 45～60 分鐘（視貓咪適應情況適度休息）",
+        notes: "出門前可在外出籠鋪上熟悉的毯子或毛巾，保留熟悉氣味；美容當天盡量避開人多時段，回家後給貓咪安靜躲藏與放鬆的空間。"
+      },
+      aggressive: {
+        title: "會抓人咬人",
+        method: "由經驗豐富的美容師採保定與分段式操作，必要時使用軟式頭套或防護巾降低風險；以安全、快速清潔為主，避免過度拉扯或長時間強迫。",
+        duration: "約 30～50 分鐘（以不超過貓咪耐受度為原則）",
+        notes: "預約時請務必提前告知會抓咬或容易受驚的部位（如肚子、腳掌）；若貓咪情緒高度緊繃，建議改採局部清潔或諮詢獸醫評估。"
+      },
+      active: {
+        title: "好動坐不住",
+        method: "採短步驟、高節奏的方式進行，搭配零食或逗貓棒分散注意力；先處理容易髒或打結的部位，再快速完成沖洗與吹乾。",
+        duration: "約 40～60 分鐘",
+        notes: "美容前可先陪貓咪在家適度玩耍放電；平時也能多練習碰觸腳掌、耳朵與梳毛，讓貓咪逐漸習慣美容時被觸碰的感覺。"
+      },
+      senior: {
+        title: "老貓（10 歲以上）",
+        method: "以舒適與安全為第一優先，使用溫水輕柔沖洗與低刺激洗劑，避免長時間站立或翻身；吹乾時注意保暖，並隨時觀察呼吸與精神狀態。",
+        duration: "約 30～45 分鐘（縮短作業時間，減少體力負擔）",
+        notes: "請事先告知慢性病、關節退化或心臟狀況；若老貓當天食慾不佳或精神較差，建議延後美容，並優先以濕紙巾擦拭或局部清潔替代。"
+      }
+    };
+
+    const buttons = document.querySelectorAll(".choice-btn");
+    const result = document.getElementById("result");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const data = guides[btn.dataset.type];
+        result.innerHTML = `
+          <h2 class="result-title">${data.title}</h2>
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">美容方式</div>
+              <div class="detail-text">${data.method}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">大約多久</div>
+              <div class="detail-text">${data.duration}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">飼主要注意的事</div>
+              <div class="detail-text">${data.notes}</div>
+            </div>
+          </div>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>

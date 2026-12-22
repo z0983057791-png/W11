@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>行為服從訓練費用試算｜woof lab</title>
+  <style>
+    :root {
+      --bg: #fdf8f2;
+      --surface: #ffffff;
+      --primary: #c07a45;
+      --primary-dark: #9c5e31;
+      --primary-soft: #f5e6d3;
+      --border: #eaded1;
+      --text: #3b2f26;
+      --muted: #6f5f52;
+      --danger-bg: #fff1f2;
+      --danger-border: #fecdd3;
+      --danger-text: #9f1239;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(92, 61, 36, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(92, 61, 36, 0.05);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--primary-soft);
+      transform: translateY(-1px);
+    }
+
+    main {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 20px 48px;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.25rem);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .field select,
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field select:focus,
+    .field input:focus {
+      border-color: var(--primary);
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .calc-btn {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1.08rem;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(156, 94, 49, 0.25);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .calc-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(156, 94, 49, 0.32);
+    }
+
+    .result-box {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-box.show {
+      display: block;
+    }
+
+    .result-box.error {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .total-label {
+      font-size: 0.92rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .total-price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 4px 0 14px;
+    }
+
+    .breakdown {
+      background: var(--bg);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #efe3d5;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">← 回首頁</a>
+  </div>
+
+  <main>
+    <header>
+      <h1>行為服從訓練費用試算</h1>
+      <p>選擇課程類型、堂數與是否到府，快速算出預估總價</p>
+    </header>
+
+    <section class="card">
+      <div class="field">
+        <label for="course">訓練課程類型</label>
+        <select id="course">
+          <option value="">請選擇課程類型</option>
+          <option value="basic">基礎服從訓練（坐下／等待／喚回）－ 每堂 1,200 元</option>
+          <option value="walk">進階外出隨行（鬆繩散步／干擾喚回）－ 每堂 1,500 元</option>
+          <option value="behavior">行為問題矯正（護食／吠叫／分離焦慮）－ 每堂 1,800 元</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="sessions">預計上課堂數</label>
+        <input id="sessions" type="number" min="1" max="20" step="1" placeholder="請輸入 1～20 的整數" />
+        <div class="hint">滿 4 堂享 9 折優惠；滿 8 堂享 85 折優惠</div>
+      </div>
+
+      <div class="field">
+        <label for="homeVisit">是否需要到府一對一訓練</label>
+        <select id="homeVisit">
+          <option value="no">不用（來工作室上課，0 元）</option>
+          <option value="yes">需要到府（車馬與環境評估費，加 500 元）</option>
+        </select>
+      </div>
+
+      <button type="button" class="calc-btn" id="calcBtn">計算</button>
+    </section>
+
+    <section class="result-box" id="result" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    woof lab｜寵物行為訓練工作室・製作：gina
+  </footer>
+
+  <script>
+    const courseTable = {
+      basic: { name: "基礎服從訓練", price: 1200 },
+      walk: { name: "進階外出隨行", price: 1500 },
+      behavior: { name: "行為問題矯正", price: 1800 }
+    };
+
+    const calcBtn = document.getElementById("calcBtn");
+    const result = document.getElementById("result");
+
+    function showError(msg) {
+      result.className = "result-box show error";
+      result.textContent = msg;
+    }
+
+    calcBtn.addEventListener("click", () => {
+      const courseKey = document.getElementById("course").value;
+      const sessionsRaw = document.getElementById("sessions").value.trim();
+      const homeVisit = document.getElementById("homeVisit").value === "yes";
+
+      if (!courseKey) {
+        showError("請先選擇「訓練課程類型」喔！");
+        return;
+      }
+
+      if (sessionsRaw === "") {
+        showError("請填寫預計上課堂數（1～20 堂）。");
+        return;
+      }
+
+      const sessions = Number(sessionsRaw);
+      if (!Number.isInteger(sessions) || sessions < 1 || sessions > 20) {
+        showError("上課堂數請輸入 1 到 20 之間的整數。");
+        return;
+      }
+
+      const course = courseTable[courseKey];
+      const rawTotal = course.price * sessions;
+      let discountRate = 1;
+      let discountLabel = "無折扣";
+      if (sessions >= 8) {
+        discountRate = 0.85;
+        discountLabel = "滿 8 堂 85 折";
+      } else if (sessions >= 4) {
+        discountRate = 0.9;
+        discountLabel = "滿 4 堂 9 折";
+      }
+
+      const discountedCourse = Math.round(rawTotal * discountRate);
+      const visitFee = homeVisit ? 500 : 0;
+      const total = discountedCourse + visitFee;
+
+      result.className = "result-box show";
+      result.innerHTML = `
+        <div class="total-label">預估總價</div>
+        <div class="total-price">NT$ ${total.toLocaleString()}</div>
+        <div class="breakdown">
+          <strong>計算方式：</strong><br />
+          ${course.name}：${course.price.toLocaleString()} 元 × ${sessions} 堂 = ${rawTotal.toLocaleString()} 元<br />
+          課程折扣（${discountLabel}）：${discountedCourse.toLocaleString()} 元<br />
+          到府一對一費用：${visitFee.toLocaleString()} 元<br />
+          合計：${discountedCourse.toLocaleString()} + ${visitFee.toLocaleString()} = <strong>${total.toLocaleString()} 元</strong>
+        </div>
+      `;
+    });
+  </script>
+</body>
+</html>
